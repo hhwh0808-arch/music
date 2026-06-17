@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Sound of Caklempong</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#0f0b08;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+    nav{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:1000;
+      background:rgba(0,0,0,0.7);
+      backdrop-filter:blur(10px);
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-family:'Cinzel',serif;
+      font-size:28px;
+      font-weight:700;
+      color:#d4a44b;
+      letter-spacing:2px;
+    }
+
+    nav ul{
+      display:flex;
+      gap:35px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      font-size:15px;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#d4a44b;
+    }
+
+    /* HERO */
+    .hero{
+      height:100vh;
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1920&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:0 10%;
+    }
+
+    .hero-content h1{
+      font-family:'Cinzel',serif;
+      font-size:75px;
+      color:#e6b45a;
+      margin-bottom:20px;
+      letter-spacing:4px;
+    }
+
+    .hero-content p{
+      font-size:20px;
+      line-height:1.8;
+      max-width:900px;
+      margin:auto;
+      color:#ddd;
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:40px;
+      padding:15px 35px;
+      background:#d4a44b;
+      color:black;
+      text-decoration:none;
+      font-weight:600;
+      border-radius:40px;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:white;
+      transform:translateY(-3px);
+    }
+
+    /* SECTIONS */
+    section{
+      padding:120px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .section-title h2{
+      font-family:'Cinzel',serif;
+      font-size:50px;
+      color:#d4a44b;
+      margin-bottom:20px;
+    }
+
+    .section-title p{
+      color:#bbb;
+      font-size:18px;
+    }
+
+    /* ABOUT */
+    .about{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .about img{
+      width:100%;
+      border-radius:20px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    .about-text h3{
+      font-size:35px;
+      margin-bottom:25px;
+      color:#e6b45a;
+    }
+
+    .about-text p{
+      line-height:2;
+      color:#ccc;
+      margin-bottom:20px;
+    }
+
+    /* INSTRUMENTS */
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:35px;
+    }
+
+    .card{
+      background:#1b1511;
+      border-radius:20px;
+      overflow:hidden;
+      transition:0.4s;
+      border:1px solid rgba(212,164,75,0.2);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card img{
+      width:100%;
+      height:250px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:30px;
+    }
+
+    .card-content h3{
+      color:#e6b45a;
+      margin-bottom:15px;
+      font-size:28px;
+    }
+
+    .card-content p{
+      color:#ccc;
+      line-height:1.8;
+    }
+
+    /* GALLERY */
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:20px;
+    }
+
+    .gallery img{
+      width:100%;
+      height:320px;
+      object-fit:cover;
+      border-radius:15px;
+      transition:0.4s;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.03);
+    }
+
+    /* CULTURE */
+    .culture-box{
+      background:#1b1511;
+      padding:60px;
+      border-radius:25px;
+      text-align:center;
+      border:1px solid rgba(212,164,75,0.2);
+    }
+
+    .culture-box p{
+      max-width:900px;
+      margin:auto;
+      line-height:2;
+      color:#ccc;
+      font-size:18px;
+    }
+
+    /* FOOTER */
+    footer{
+      background:black;
+      padding:50px 10%;
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,0.1);
+    }
+
+    footer h3{
+      color:#d4a44b;
+      margin-bottom:15px;
+      font-family:'Cinzel',serif;
+    }
+
+    footer p{
+      color:#888;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .hero-content h1{
+        font-size:50px;
+      }
+      .about{
+        grid-template-columns:1fr;
+      }
+      nav ul{
+        display:none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="logo">CAKLEMPONG</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#instruments">Instruments</a></li>
+      <li><a href="#culture">Culture</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>THE SOUND OF CAKLEMPONG</h1>
+      <p>Discover the rhythm, heritage, and cultural identity of Negeri Sembilan’s traditional gong music. A timeless musical tradition influenced by Minangkabau culture and preserved through generations.</p>
+      <a href="#about" class="btn">Explore Heritage</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-title">
+      <h2>About Caklempong</h2>
+      <p>Traditional Gong Music of Negeri Sembilan</p>
+    </div>
+    <div class="about">
+      <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?q=80&w=1200&auto=format&fit=crop">
+      <div class="about-text">
+        <h3>A Musical Heritage</h3>
+        <p>Caklempong is a traditional musical ensemble originating from Negeri Sembilan, Malaysia. Influenced by Minangkabau culture, it uses small kettle gongs and rhythmic percussion instruments to create ceremonial and festive performances.</p>
+        <p>More than music, Caklempong represents identity, community, tradition, and cultural continuity. It is commonly performed during weddings, festivals, cultural celebrations, and heritage events.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTRUMENTS -->
+  <section id="instruments">
+    <div class="section-title">
+      <h2>Traditional Instruments</h2>
+      <p>The Core Sounds of Caklempong</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Gong</h3>
+          <p>The gong is the heart of Caklempong music. Its metallic resonance creates the signature rhythm and ceremonial atmosphere of traditional performances.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Traditional Drum</h3>
+          <p>Traditional drums provide energy and tempo. They control the pulse of the ensemble and strengthen the dynamic rhythm of the performance.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1508979828023-7c1b8f4bff0b?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Hanging Gong</h3>
+          <p>The hanging gong creates deep and powerful sounds often associated with rituals, celebrations, and important cultural moments.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CULTURE -->
+  <section id="culture">
+    <div class="section-title">
+      <h2>Cultural Identity</h2>
+      <p>More Than Music</p>
+    </div>
+    <div class="culture-box">
+      <p>Caklempong is a symbol of cultural pride in Negeri Sembilan. Through rhythm, movement, and performance, it preserves the traditions of the Minangkabau community while connecting younger generations to their heritage. The music reflects unity, celebration, and the living spirit of Malaysian cultural identity.</p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="section-title">
+      <h2>Gallery</h2>
+      <p>Visual Heritage of Caklempong</p>
+    </div>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=1200&auto=format&fit=crop">
+      <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1200&auto=format&fit=crop">
+      <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?q=80&w=1200&auto=format&fit=crop">
+      <img src="https://images.unsplash.com/photo-1508979828023-7c1b8f4bff0b?q=80&w=1200&auto=format&fit=crop">
+      <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1200&auto=format&fit=crop">
+      <img src="https://images.unsplash.com/photo-1460723237483-7a6dc9d0b212?q=80&w=1200&auto=format&fit=crop">
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <h3>The Sound of Caklempong</h3>
+    <p>Preserving the rhythm of heritage and the spirit of tradition.</p>
+  </footer>
+</body>
+</html>
